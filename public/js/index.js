@@ -14,7 +14,7 @@ headerButtons.forEach(function (button) {
 // headerの要素からトップセクションへのスクロールを設定 End
 
 // headerのテキストを設定
-const headerText = 'New digital single "Far Away" out now!';
+const headerText = 'New digital single "Leave Me Behind" out now!';
 
 document.querySelector('.header_text').textContent = headerText;
 // headerのテキストを設定 End
@@ -22,8 +22,8 @@ document.querySelector('.header_text').textContent = headerText;
 // YouTubeの動画の埋め込みを設定
 // videoオブジェクトに埋め込みコードとタイトルを設定
 const video = {
-	embed: '<iframe width="560" height="315" src="https://www.youtube.com/embed/ZyIIoBPq8Pw?si=2b8m6uvDZE_90WQi" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>',
-	title: 'Far Away (Lyric Video)'
+	embed: '<iframe width="560" height="315" src="https://www.youtube.com/embed/grICvspPEn8?si=rBIgAS4t9l-gstDq" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>',
+	title: 'Leave Me Behind (Lyric Video)'
 };
 
 document.querySelector('.video_wrapper').innerHTML = video.embed;
@@ -36,8 +36,8 @@ const newRelease = {
 	title: 'Leave Me Behind',
 	type: 'Digital Single',
 	date: '2026-11-30',
-	youtubeHref: '',
-	streamingHref: ''
+	youtubeHref: 'https://youtu.be/grICvspPEn8',
+	streamingHref: 'https://link-map.jp/links/SmKyC2vo'
 };
 
 const nrInner = document.createElement('div');

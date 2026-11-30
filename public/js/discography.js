@@ -25,8 +25,8 @@ const discography = [
 		id: 'lmb',
 		type: 'Digital Single',
 		date: '2026-11-30',
-		youtubeHref: '',
-		streamingHref: '',
+		youtubeHref: 'https://youtu.be/grICvspPEn8',
+		streamingHref: 'https://link-map.jp/links/SmKyC2vo',
 		details: [
 			'Music : Tomoki Yamada',
 			'Lyrics : Naohiro Yamada',
