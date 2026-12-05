@@ -161,6 +161,7 @@ const socialLinks = [
 	{ href: 'https://music.apple.com/jp/artist/port-14/1769986386', text: 'Apple Music' },
 	{ href: 'https://music.youtube.com/@PORT14-k8w', text: 'YouTube Music' },
 	{ href: 'https://open.spotify.com/intl-ja/artist/1mec8Pc216744Rl0fyVDZR', text: 'Spotify' },
+	{ href: 'https://music.amazon.co.jp/artists/B0DHL1MH14', text: 'Amazon Music' },
 	{ href: 'https://x.com/port14_0', text: 'X' },
 	{ href: 'https://port14.booth.pm/', text: 'BOOTH' },
 	{ href: 'https://narasu.jp/client/static/artists/18567', text: 'Other streaming services' }
