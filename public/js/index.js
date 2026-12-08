@@ -174,7 +174,7 @@ socialLinks.forEach(function (socialLink) {
 	const link = document.createElement('a');
 	link.href = socialLink.href;
 	link.target = '_blank';
-	link.className = 'external_links';
+	link.className = 'external_links_w';
 	link.textContent = socialLink.text;
 	item.appendChild(link);
 	socialList.appendChild(item);
