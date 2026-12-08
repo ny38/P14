@@ -228,15 +228,34 @@ a.button:hover {
 	margin: 0 auto 20px auto;
 }
 
+ul.link {
+	display: flex;
+	flex-wrap: nowrap;
+    flex-direction: column;
+    align-items: center;
+	padding-top: 20px;
+}
+
+ul.link li {
+	width: 100%;
+}
+
 .sns a {
 	display: block;
-	width: fit-content;
+	width: 100%;
+	color: var(--text-color);
+	background-color: var(--box-color);
+	border: 1px solid var(--border-color);
+	border-radius: 25px;
 	text-decoration: none;
-	cursor: pointer
+	cursor: pointer;
+	padding: 12px 0;
+	margin: 0 auto;
 }
 
 .sns a:hover {
-	text-decoration: underline;
+	background-color: #26384a;
+	letter-spacing: .15em;
 }
 
 ul.link li:last-child {
@@ -369,7 +388,17 @@ ul.link li:last-child {
 		text-align: center;
 	}
 
-	.sns.box {
-		max-width: 460px;
+	ul.link {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: space-between
+	}
+
+	ul.link li {
+		width: 48%;
+	}
+
+	ul.link li:last-child {
+		margin-bottom: 20px;
 	}
 }
