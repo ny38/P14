@@ -2,8 +2,8 @@
 
 h1 {
 	display: block;
-	width: 250px;
-	height: 42px;
+	width: 200px;
+	height: 33px;
 	background-image: url("../img/svg/logo.svg");
 	background-repeat: no-repeat;
 	background-size: 100% auto;
@@ -32,7 +32,7 @@ h3 {
 
 header {
 	width: 100%;
-	height: 180px;
+	height: 200px;
 	background-image: url("../img/bg.webp");
 	background-repeat: no-repeat;
 	background-size: cover;
@@ -41,7 +41,53 @@ header {
 }
 
 div.content.disc {
+	border-bottom: none;
+	padding-bottom: 0;
 	margin-top: 40px;
+	margin-bottom: 0;
+}
+
+#search {
+	max-width: 600px;
+	margin: 0 auto 40px;
+	text-align: left;
+}
+
+#search label {
+	display: block;
+	margin-bottom: 8px;
+}
+
+#search label::before {
+	content: "";
+	display: inline-block;
+	width: 24px;
+	height: 24px;
+	margin-right: 8px;
+	background: url("../img/svg/search.svg") center / contain no-repeat;
+	vertical-align: middle;
+}
+
+#search_input {
+	width: 100%;
+	padding: 10px 12px;
+	color: var(--text-color);
+	color-scheme: dark;
+	background-color: var(--box-color);
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+}
+
+#search_input:focus-visible {
+	outline: 2px solid var(--link-color);
+	outline-offset: 2px;
+}
+
+#search_no_results {
+	color: var(--text-color-secondary);
+	border-bottom: 1px solid var(--border-color);
+	padding-bottom: 120px;
+	margin-bottom: 60px;
 }
 
 div.content.disc .disc_inner {
@@ -50,10 +96,8 @@ div.content.disc .disc_inner {
 	margin-bottom: 60px;
 }
 
-div.content.disc .disc_inner:last-child {
-	border-bottom: none;
-	padding-bottom: 0;
-	margin-bottom: 0;
+div.content.disc .disc_inner[hidden] {
+	display: none;
 }
 
 div.content.disc .disc_inner .img {

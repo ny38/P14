@@ -90,6 +90,67 @@ p {
 	margin-bottom: 10px;
 }
 
+.language_selector_wrapper {
+	width: 100%;
+	max-width: 1200px;
+	margin-right: auto;
+	margin-left: auto;
+	position: relative;
+}
+
+#language_selector {
+	position: absolute;
+	top: 20px;
+	right: 20px;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	padding: 5px 10px;
+	background-color: var(--box-color);
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+}
+
+#language_selector::after {
+	content: "";
+	position: absolute;
+	top: 52%;
+	right: 8px;
+	width: 26px;
+	height: 26px;
+	background-image: url("../img/svg/keyboard_arrow_down.svg");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: contain;
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+#language_selector img {
+	width: 20px;
+	height: 20px;
+}
+
+#language_select {
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	color: var(--text-color);
+	background-color: transparent;
+	border: 0;
+	padding: 0 25px 0 8px;
+	cursor: pointer;
+}
+
+#language_select option {
+	color: var(--text-color);
+	background-color: var(--box-color);
+}
+
+#language_select:focus-visible {
+	outline: none;
+}
+
 section {
 	padding-right: 20px;
 	padding-left: 20px;
@@ -197,6 +258,26 @@ div.content {
 	margin-bottom: 20px;
 }
 
+a.button {
+	display: block;
+	width: 100%;
+	max-width: 300px;
+	color: var(--text-color);
+	text-align: center;
+	line-height: 1;
+	text-decoration: none;
+	letter-spacing: .1em;
+	background-color: #21706e;
+	border-radius: 25px;
+	padding: 18px 5px;
+	margin: 20px auto 0 auto;
+}
+
+a.button:hover {
+	background-color: #1f5e57;
+	letter-spacing: .15em;
+}
+
 footer {
 	padding: 20px 20px;
 }
@@ -256,7 +337,7 @@ nav {
 
 	nav a:hover,
 	nav a:focus-visible {
-		text-decoration: underline;
+		color: var(--link-color);
 	}
 
 	nav ul.nav_link {
