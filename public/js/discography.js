@@ -35,6 +35,7 @@ const discography = [
 			'Programming : Naohiro Yamada',
 			'Mixing Engineer：Naruki Konagaya',
 			'Mastering Engineer：Naruki Konagaya',
+			'Vocal Editing : David Shimamoto',
 			'Photographer : Naohiro Yamada'
 		]
 	},
