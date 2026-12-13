@@ -20,6 +20,25 @@
 // }
 const discography = [
 	{
+		image: './img/after_the_romance.jpg',
+		title: 'After the Romance',
+		id: 'atr',
+		type: 'Digital Single',
+		date: '2026-12-29',
+		youtubeHref: '',
+		streamingHref: '',
+		details: [
+			'Music : Naohiro Yamada',
+			'Lyrics : Naohiro Yamada',
+			'Vocal : Naohiro Yamada',
+			'Guitar : Naohiro Yamada',
+			'Programming : Naohiro Yamada',
+			'Mixing Engineer：Naruki Konagaya',
+			'Mastering Engineer：Naruki Konagaya',
+			'Photographer : Naohiro Yamada'
+		]
+	},
+	{
 		image: './img/leave_me_behind.jpg',
 		title: 'Leave Me Behind',
 		id: 'lmb',
@@ -165,10 +184,14 @@ const discography = [
 ];
 
 const discWrap = document.querySelector('.content.disc .disc_wrap');
+const searchInput = document.querySelector('#search_input');
+const searchNoResults = document.querySelector('#search_no_results');
 
-if (!discWrap) {
-	throw new Error('disc_wrapが見つかりません。');
+if (!discWrap || !searchInput || !searchNoResults) {
+	throw new Error('ディスコグラフィーの一覧または検索欄が見つかりません。');
 }
+
+const releaseElements = [];
 
 discography.forEach(function (release) {
 	const inner = document.createElement('div');
@@ -239,5 +262,22 @@ discography.forEach(function (release) {
 	info.append(title, list, details);
 	inner.append(imageWrapper, info);
 	discWrap.appendChild(inner);
+	releaseElements.push({ element: inner, title: release.title.normalize('NFKC').toLowerCase() });
 });
+
+function filterReleases() {
+	const query = searchInput.value.normalize('NFKC').toLowerCase().trim();
+	let hasResults = false;
+
+	releaseElements.forEach(function (release) {
+		const matches = release.title.includes(query);
+		release.element.hidden = !matches;
+		hasResults = hasResults || matches;
+	});
+
+	searchNoResults.hidden = hasResults;
+}
+
+searchInput.addEventListener('input', filterReleases);
+filterReleases();
 // DISCOGRAPHYの情報を設定 End

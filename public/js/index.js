@@ -32,12 +32,12 @@ document.querySelector('.video_title').textContent = video.title;
 
 // NEW RELEASEの情報を設定
 const newRelease = {
-	image: './img/leave_me_behind.jpg',
-	title: 'Leave Me Behind',
+	image: './img/after_the_romance.jpg',
+	title: 'After the Romance',
 	type: 'Digital Single',
-	date: '2026-11-30',
-	youtubeHref: 'https://youtu.be/grICvspPEn8',
-	streamingHref: 'https://link-map.jp/links/SmKyC2vo'
+	date: '2026-12-29',
+	youtubeHref: '',
+	streamingHref: ''
 };
 
 const nrInner = document.createElement('div');
@@ -50,7 +50,7 @@ nrInner.innerHTML = `
 		<h3 class="nr_title"></h3>
 		<ul>
 			<li class="nr_type"></li>
-			<li><span class="nr_date"></span> Release</li>
+			<li><span class="nr_date"></span> 00:00 Release (JST)</li>
 			<li><a target="_blank" class="nr_youtube external_links">YouTube</a></li>
 			<li><a target="_blank" class="nr_streaming external_links">Streaming &amp; Download</a></li>
 		</ul>
@@ -86,21 +86,21 @@ function updateReleaseCountdown(isInitialLoad = false) {
 		return;
 	}
 
-	const releaseDateParts = new Date(
+	const releaseDateParts = new Date(Date.UTC(
 		Number(dateMatch[1]),
 		Number(dateMatch[2]) - 1,
 		Number(dateMatch[3])
-	);
+	));
 	if (
-		releaseDateParts.getFullYear() !== Number(dateMatch[1]) ||
-		releaseDateParts.getMonth() !== Number(dateMatch[2]) - 1 ||
-		releaseDateParts.getDate() !== Number(dateMatch[3])
+		releaseDateParts.getUTCFullYear() !== Number(dateMatch[1]) ||
+		releaseDateParts.getUTCMonth() !== Number(dateMatch[2]) - 1 ||
+		releaseDateParts.getUTCDate() !== Number(dateMatch[3])
 	) {
 		stopCountdown();
 		return;
 	}
 
-	const releaseTime = releaseDateParts.getTime();
+	const releaseTime = Date.parse(`${releaseDate}T00:00:00+09:00`);
 	const remainingTime = releaseTime - Date.now();
 
 	if (!Number.isFinite(releaseTime) || remainingTime <= 0) {
@@ -184,6 +184,11 @@ socialLinks.forEach(function (socialLink) {
 // DISCOGRAPHYの情報を設定
 // releases配列に新しいリリース情報を追加する場合はここに追加
 const releases = [
+	{
+		title: 'After the Romance',
+		image: './img/after_the_romance.jpg',
+		href: 'disc.html#atr'
+	},
 	{
 		title: 'Leave Me Behind',
 		image: './img/leave_me_behind.jpg',
