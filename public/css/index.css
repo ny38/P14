@@ -156,13 +156,12 @@ div.content.disc .img {
 }
 
 div.content.disc .disc_title {
-	font-size: 1.4rem;
 	text-align: center;
 }
 
 div.content.disc .disc_title h3 {
 	text-align: center;
-	font-size: 1.4rem;
+	font-size: 1.6rem;
 	letter-spacing: 0;
 	padding-top: 5px;
 	margin-bottom: 5px;
