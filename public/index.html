@@ -14,17 +14,21 @@
 	<meta property="og:image:alt" content="PORT 14プロフィール写真">
 	<meta name="twitter:card" content="summary">
 	<link rel="icon" href="./favicon.ico" type="image/x-icon" sizes="any">
-	<link rel="stylesheet" href="./css/style.css?261208">
-	<link rel="stylesheet" href="./css/index.css?261208">
-	<script src="./js/main.js?261208" defer></script>
-	<script src="./js/index.js?261208" defer></script>
+	<link rel="stylesheet" href="./css/style.css?261213">
+	<link rel="stylesheet" href="./css/index.css?261213">
+	<script src="./js/main.js?261213" defer></script>
+	<script src="./js/index.js?261213" defer></script>
+	<script src="./js/i18n.js?261213" defer></script>
 </head>
 
 <body>
 	<noscript>
-		<p id="javascript_notice">ページの情報が表示されない場合は、JavaScriptを有効にしてページを再読み込みしてください。</p>
+		<p id="javascript_notice">ページの情報が表示されない場合は、JavaScriptを有効にしてページを再読み込みしてください。<br>If the page information does not appear, please enable JavaScript and reload the page.</p>
 	</noscript>
 	<header>
+		<div class="language_selector_wrapper">
+			<div id="language_selector"></div>
+		</div>
 		<h1 id="index_logo"><span>PORT 14</span></h1>
 		<p class="header_text"></p>
 		<span id="header_button"></span>
@@ -63,15 +67,15 @@
 								alt="PORT 14プロフィール写真">
 						</div>
 						<h3>PORT 14</h3>
-						<p>A music project based in Japan. Launched in 2024.</p>
+						<p data-i18n="aboutText">日本、埼玉県出身の音楽プロジェクト。2024年活動開始。</p>
 						<ul class="link sns"></ul>
 					</div>
 				</div>
 				<div class="member">
 					<h3>MEMBER</h3>
-					<ul>
-						<li>Naohiro Yamada <br>(Vocal, Guitar)</li>
-						<li>Tomoki Yamada <br>(Guitar)</li>
+					<ul class="box">
+						<li>Naohiro Yamada (Vocal, Guitar)</li>
+						<li>Tomoki Yamada (Guitar)</li>
 					</ul>
 				</div>
 			</div>
@@ -79,34 +83,20 @@
 		<div class="content roadmap" id="roadmap">
 			<h2>FUTURE ROADMAP</h2>
 			<div class="roadmap_wrap">
-				<p>Language</p>
-				<div class="roadmap_language" aria-label="Roadmap language">
-					<button type="button" class="roadmap_language_button ja active" aria-pressed="true">日本語</button>
-					<button type="button" class="roadmap_language_button en" aria-pressed="false">English</button>
-				</div>
 				<ul class="box ja">
-					<li>新しいデジタルシングルリリース。 (2026)</li>
-					<li>複数の新規楽曲の制作。 (進行中)</li>
-					<li>1stアルバム制作。 (予定)</li>
-					<li>HPに歌詞の情報を掲載。 (予定)</li>
-					<li>HPに楽曲のセルフライナーノーツを掲載。 (予定)</li>
-				</ul>
-				<ul class="box en none">
-					<li>New digital single released. (2026)</li>
-					<li>Production of several new songs. (In progress)</li>
-					<li>Production of 1st album. (Planned)</li>
-					<li>Lyrics will be posted on the website. (Planned)</li>
-					<li>Self-written liner notes for the songs will be posted on the website. (Planned)</li>
+					<li data-i18n="roadmapItem1">新しいデジタルシングル"After the Romance"リリース。 (2026)</li>
+					<li data-i18n="roadmapItem2">複数の新規楽曲の制作。 (進行中)</li>
+					<li data-i18n="roadmapItem3">1stアルバム制作。 (予定)</li>
+					<li data-i18n="roadmapItem4">HPに歌詞の情報を掲載。 (予定)</li>
+					<li data-i18n="roadmapItem5">HPに楽曲のセルフライナーノーツを掲載。 (予定)</li>
 				</ul>
 			</div>
 		</div>
 		<div class="content contact" id="contact">
 			<h2>CONTACT</h2>
 			<div class="box">
-				<p>お問い合わせは<a href="https://docs.google.com/forms/d/e/1FAIpQLScoqzOdJlYWAtMme2WfBpZsxCXcXJQadIFaMFRtM02LJUyWqA/viewform" target="_blank" class="external_links">こちら</a>からお願いします。（Google フォームへ遷移します。）</p>
-				<div class="contact_note">
-					<p>Please contact us <a href="https://docs.google.com/forms/d/e/1FAIpQLScoqzOdJlYWAtMme2WfBpZsxCXcXJQadIFaMFRtM02LJUyWqA/viewform" target="_blank" class="external_links">here</a>. (You will be redirected to a Google Form.)</p>
-				</div>
+				<p data-i18n="contactText">お問い合わせはこちらからお願いします。（Google フォームへ遷移します。）</p>
+				<a href="https://docs.google.com/forms/d/e/1FAIpQLScoqzOdJlYWAtMme2WfBpZsxCXcXJQadIFaMFRtM02LJUyWqA/viewform" class="button_contact external_links_w" target="_blank" data-i18n="contactForm">お問い合わせフォーム</a>
 			</div>
 		</div>
 	</section>
