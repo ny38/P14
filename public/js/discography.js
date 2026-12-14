@@ -53,6 +53,7 @@ const discography = [
 			'Arrangement : Tomoki Yamada, Naohiro Yamada',
 			'Vocal : Naohiro Yamada',
 			'Guitar : Naohiro Yamada',
+			'Programming : Tomoki Yamada, Naohiro Yamada',
 			'Mixing Engineer：Naruki Konagaya',
 			'Mastering Engineer：Naruki Konagaya',
 			'Photographer : Name Withheld'
@@ -70,10 +71,11 @@ const discography = [
 			'Music : Naohiro Yamada',
 			'Lyrics : Naohiro Yamada',
 			'Arrangement : Naohiro Yamada',
-			'Piano Arrangement : 長利和季',
+			'Piano Arrangement : 長利和季 (Kazuki Osari)',
 			'Vocal : Naohiro Yamada',
-			'Piano : 長利和季',
+			'Piano : 長利和季 (Kazuki Osari)',
 			'Guitar : Naohiro Yamada',
+			'Programming : Naohiro Yamada',
 			'Mixing Engineer：Naruki Konagaya',
 			'Mastering Engineer：Naruki Konagaya',
 			'Photographer : Naohiro Yamada'
@@ -91,6 +93,7 @@ const discography = [
 			'Music : Naohiro Yamada',
 			'Lyrics : Naohiro Yamada',
 			'Vocal : Naohiro Yamada',
+			'Programming : Naohiro Yamada',
 			'Mixing Engineer：Naruki Konagaya',
 			'Mastering Engineer：Naruki Konagaya',
 			'Designer : U'
@@ -109,6 +112,7 @@ const discography = [
 			'Lyrics : Naohiro Yamada',
 			'Vocal : Naohiro Yamada',
 			'Guitar : Naohiro Yamada',
+			'Programming : Naohiro Yamada',
 			'Mixing Engineer：Naruki Konagaya',
 			'Mastering Engineer：Naruki Konagaya',
 			'Photographer : Naohiro Yamada'
@@ -126,6 +130,7 @@ const discography = [
 			'Music : Naohiro Yamada',
 			'Lyrics : Naohiro Yamada',
 			'Vocal : Naohiro Yamada',
+			'Programming : Naohiro Yamada',
 			'Mixing Engineer：Naruki Konagaya',
 			'Mastering Engineer：Naruki Konagaya',
 			'Photographer : AYUMI'
@@ -143,6 +148,7 @@ const discography = [
 			'Music : Naohiro Yamada',
 			'Lyrics : Naohiro Yamada',
 			'Vocal : Naohiro Yamada',
+			'Programming : Naohiro Yamada',
 			'Mixing Engineer：Naruki Konagaya',
 			'Mastering Engineer：Naruki Konagaya',
 			'Photographer : AYUMI'
@@ -160,6 +166,7 @@ const discography = [
 			'Music : Naohiro Yamada',
 			'Lyrics : Naohiro Yamada',
 			'Vocal : Naohiro Yamada',
+			'Programming : Naohiro Yamada',
 			'Mixing Engineer：Yuya Miyazaki',
 			'Mastering Engineer：Yuya Miyazaki',
 			'Photographer : Naohiro Yamada'
@@ -177,6 +184,7 @@ const discography = [
 			'Music : Naohiro Yamada',
 			'Lyrics : Naohiro Yamada',
 			'Vocal : Naohiro Yamada',
+			'Programming : Naohiro Yamada',
 			'Mixing Engineer：Naruki Konagaya',
 			'Mastering Engineer：Naruki Konagaya',
 			'Photographer : Keiko'
@@ -187,9 +195,15 @@ const discography = [
 const discWrap = document.querySelector('.content.disc .disc_wrap');
 const searchInput = document.querySelector('#search_input');
 const searchNoResults = document.querySelector('#search_no_results');
+const lyricsDialog = document.querySelector('#lyrics_dialog');
+const lyricsDialogContent = document.querySelector('.lyrics_dialog_content');
+const lyricsDialogTitle = document.querySelector('#lyrics_dialog_title');
+const lyricsDialogText = document.querySelector('#lyrics_dialog_text');
+const lyricsDialogClose = document.querySelector('#lyrics_dialog_close');
 
-if (!discWrap || !searchInput || !searchNoResults) {
-	throw new Error('ディスコグラフィーの一覧または検索欄が見つかりません。');
+if (!discWrap || !searchInput || !searchNoResults || !lyricsDialog || !lyricsDialogContent || !lyricsDialogTitle ||
+	!lyricsDialogText || !lyricsDialogClose) {
+	throw new Error('ディスコグラフィーの一覧、検索欄または歌詞モーダルが見つかりません。');
 }
 
 const releaseElements = [];
@@ -245,12 +259,26 @@ discography.forEach(function (release) {
 
 	list.append(type, dateItem, youtubeItem, streamingItem);
 
-	const lyricsItem = document.createElement('li');
-	const lyricsLink = document.createElement('a');
-	lyricsLink.href = `lyrics.html#${release.id}`;
-	lyricsLink.textContent = 'Lyrics';
-	lyricsItem.appendChild(lyricsLink);
-	list.appendChild(lyricsItem);
+	if (Object.prototype.hasOwnProperty.call(lyrics, release.id) && lyrics[release.id].trim()) {
+		const lyricsItem = document.createElement('li');
+		const lyricsLink = document.createElement('a');
+		lyricsLink.href = `lyrics.html#${release.id}`;
+		lyricsLink.dataset.i18n = 'lyrics_link';
+		lyricsLink.textContent = '歌詞を表示';
+		lyricsLink.addEventListener('click', function (event) {
+			if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+				return;
+			}
+			event.preventDefault();
+			lyricsDialogTitle.textContent = release.title;
+			lyricsDialogText.textContent = lyrics[release.id];
+			lyricsDialog.showModal();
+			lyricsDialogContent.scrollTop = 0;
+			document.documentElement.classList.add('lyrics_modal_open');
+		});
+		lyricsItem.appendChild(lyricsLink);
+		list.appendChild(lyricsItem);
+	}
 
 	const details = document.createElement('ul');
 	details.className = 'details';
@@ -280,5 +308,19 @@ function filterReleases() {
 }
 
 searchInput.addEventListener('input', filterReleases);
+lyricsDialog.addEventListener('close', function () {
+	if (!lyricsDialog.open) {
+		document.documentElement.classList.remove('lyrics_modal_open');
+	}
+});
+lyricsDialogClose.addEventListener('click', function () {
+	lyricsDialog.close();
+});
+lyricsDialog.addEventListener('keydown', function (event) {
+	if (event.key === 'Escape') {
+		event.preventDefault();
+		lyricsDialog.close();
+	}
+});
 filterReleases();
 // DISCOGRAPHYの情報を設定 End
