@@ -1,43 +1,8 @@
 @charset "UTF-8";
 
-h1 {
-	display: block;
-	width: 200px;
-	height: 33px;
-	background-image: url("../img/svg/logo.svg");
-	background-repeat: no-repeat;
-	background-size: 100% auto;
-	background-position: top center;
-	margin: auto;
-	position: absolute;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	left: 0;
-	transition: .3s;
-	cursor: pointer;
-}
-
-h1 a {
-	display: block;
-	width: 100%;
-	height: 100%;
-}
-
 h3 {
-	font-size: 2.0rem;
 	margin-top: 20px;
 	margin-bottom: 20px;
-}
-
-header {
-	width: 100%;
-	height: 200px;
-	background-image: url("../img/bg.webp");
-	background-repeat: no-repeat;
-	background-size: cover;
-	background-position: bottom center;
-	position: relative;
 }
 
 div.content.disc {
@@ -126,7 +91,6 @@ div.content.disc .disc_inner .info li a[href=""] {
 div.content.disc .disc_inner .info li a[href*="lyrics.html"] {
 	color: var(--text-color);
 	font-weight: normal;
-	display: none;
 }
 
 div.content.disc .disc_inner .info ul.details li {
@@ -140,11 +104,79 @@ div.content.disc .disc_inner .info ul.details li {
 	color: var(--text-color-secondary);
 }
 
-@media (min-width: 768px) {
-	h2 {
-		font-size: 3.2rem;
-	}
+html.lyrics_modal_open,
+html.lyrics_modal_open body {
+	overflow: hidden;
+}
 
+#lyrics_dialog {
+	width: calc(100% - 40px);
+	max-width: 600px;
+	max-height: 80vh;
+	padding: 4px;
+	color: var(--text-color);
+	background: transparent;
+	border: none;
+	overflow: hidden;
+	text-align: left;
+}
+
+#lyrics_dialog[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+#lyrics_dialog::backdrop {
+	background-color: rgba(0, 0, 0, .75);
+}
+
+.lyrics_dialog_content {
+	min-height: 0;
+	padding: 24px;
+	background-color: var(--box-color);
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+#lyrics_dialog_title {
+	font-size: 1.8rem;
+	line-height: 1.3;
+	text-align: left;
+	overflow-wrap: anywhere;
+	margin-bottom: 24px;
+}
+
+#lyrics_dialog_close {
+	flex-shrink: 0;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	margin: 0 0 8px auto;
+	color: var(--text-color);
+	font-size: 0;
+	background-color: transparent;
+	background-image: url("../img/svg/close.svg");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 24px;
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+#lyrics_dialog_close:hover {
+	background-color: #26384a;
+}
+
+#lyrics_dialog_text {
+	line-height: 2;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
 	h3 {
 		margin-top: 0;
 	}

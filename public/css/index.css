@@ -319,10 +319,6 @@ a.button_contact:hover {
 		height: 125px;
 	}
 
-	h2 {
-		font-size: 3.2rem;
-	}
-
 	div.content.nr div.nr_inner {
 		display: flex;
 		flex-wrap: nowrap;
